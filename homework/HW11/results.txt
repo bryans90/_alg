@@ -1,0 +1,14 @@
+1. Single variable derivative, numerical integral
+d(x^2)/dx at x=3: 6.000000000039306
+Integral x^2 over [0,1]: 0.33333325
+2. Single variable Monte Carlo: (0.3347567294201439, 0.002108943781438583)
+3. Gradient and multidimensional integral
+gradient at [1,2,3]: [2.0000000001019203, 4.000000000026205, 6.000000000039306]
+2D integral: 0.6666500000000001
+4. Multidimensional Monte Carlo: (0.6670545782928493, 0.0029684499100900413)
+5–6. Midpoint Riemann and Monte Carlo; exact n/3
+dim  grid    Riemann       separable      Monte Carlo    Std. error    exact
+  1    100      0.333325        0.333333        0.334757      0.002109   0.333333
+  2  10000      0.666650        0.666667        0.667055      0.002968   0.666667
+  5 100000      1.662500        1.666666        1.668434      0.004695   1.666667
+100      1     25.000000       33.333325       33.335816      0.021159  33.333333
