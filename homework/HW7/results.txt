@@ -1,0 +1,29 @@
+Source: 'kitten'
+Target: 'sitting'
+DP distance: 3
+DP table:
+        ε   s   i   t   t   i   n   g
+   ε    0   1   2   3   4   5   6   7
+   k    1   1   2   3   4   5   6   7
+   i    2   2   1   2   3   4   5   6
+   t    3   3   2   1   2   3   4   5
+   t    4   4   3   2   1   2   3   4
+   e    5   5   4   3   2   2   3   4
+   n    6   6   5   4   3   3   2   3
+Optimal edit operations:
+  replace: k -> s
+  replace: e -> i
+  insert: ε -> g
+Recursive distance: 3
+Same answer: True
+DP cells: 56
+Recursive calls: 3032
+DP time: 0.110004 ms
+Recursive time: 0.894801 ms
+
+Benchmark: source='a'*n, target='b'*n
+  n  distance   DP cells    rec calls      DP (ms)     rec (ms)
+  2         2          9           19     0.006008     0.005699
+  4         4         25          481     0.006359     0.056494
+  6         6         49        13483     0.009915     1.877303
+  8         8         81       398593     0.016845    58.484032
