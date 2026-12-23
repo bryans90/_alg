@@ -1,0 +1,23 @@
+Cities: {'A': (0, 0), 'B': (3, 8), 'C': (8, 7), 'D': (10, 2), 'E': (6, 0), 'F': (2, 3), 'G': (5, 5), 'H': (9, 10)}
+Initial route: A -> B -> D -> F -> H -> E -> C -> G -> A | length=64.122336
+Exact optimum: A -> E -> D -> C -> H -> B -> G -> F -> A | length=36.160788
+
+Algorithm                   Length     Gap %    Steps    Time (ms)
+Improvement (2-opt)      37.612345     4.014       10        0.034
+Hill climbing            36.160788     0.000        3        0.105
+Simulated annealing      36.160788     0.000     6000       26.145
+Gradient descent         36.160788     0.000     2100      743.130
+Greedy                   37.612345     4.014        7        0.019
+
+Routes:
+Improvement (2-opt): A -> F -> B -> G -> C -> H -> D -> E -> A
+Hill climbing: A -> E -> D -> C -> H -> B -> G -> F -> A
+Simulated annealing: A -> F -> G -> B -> H -> C -> D -> E -> A
+Gradient descent: A -> F -> G -> B -> H -> C -> D -> E -> A
+  restart 1: relaxed F 6.400384 -> 2.988325; decoded length 37.732825
+  restart 2: relaxed F 5.396585 -> 3.082172; decoded length 36.160788
+  restart 3: relaxed F 5.357006 -> 3.098350; decoded length 40.218792
+  restart 4: relaxed F 5.641623 -> 2.769345; decoded length 36.160788
+  restart 5: relaxed F 6.575330 -> 2.949345; decoded length 37.732825
+  restart 6: relaxed F 6.042012 -> 2.714854; decoded length 36.160788
+Greedy: A -> F -> G -> B -> C -> H -> D -> E -> A
