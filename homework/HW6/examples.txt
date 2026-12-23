@@ -1,0 +1,26 @@
+# 1. Identity
+(λx.x) a
+
+# 2. Two arguments
+(λx y.x) a b
+
+# 3. Function composition
+(λf x.f (f x)) (λz.z) a
+
+# 4. Capture avoidance / alpha conversion
+(λx.λy.x) y
+
+# 5. Church boolean: TRUE selects a
+(λp a b.p a b) (λt f.t) a b
+
+# 6. Church numeral addition: 2 + 3 = 5
+(λm n f x.m f (n f x)) (λf x.f (f x)) (λf x.f (f (f x)))
+
+# 7. Church numeral multiplication: 2 * 3 = 6
+(λm n f.m (n f)) (λf x.f (f x)) (λf x.f (f (f x)))
+
+# 8. Normal order ignores unused divergent argument
+(λx.a) ((λz.z z) (λz.z z))
+
+# 9. Reduce inside abstraction
+λx.(λy.y) x

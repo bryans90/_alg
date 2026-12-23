@@ -1,0 +1,120 @@
+
+=== 1. Identity ===
+Input: (λx.x) a
+Step 0: ((λx.x) a)
+  Redex: ((λx.x) a)
+Step 1 [β]: a
+Result: a
+Beta steps: 1
+Status: normal form
+
+=== 2. Two arguments ===
+Input: (λx y.x) a b
+Step 0: (((λx.(λy.x)) a) b)
+  Redex: ((λx.(λy.x)) a)
+Step 1 [β]: ((λy.a) b)
+  Redex: ((λy.a) b)
+Step 2 [β]: a
+Result: a
+Beta steps: 2
+Status: normal form
+
+=== 3. Function composition ===
+Input: (λf x.f (f x)) (λz.z) a
+Step 0: (((λf.(λx.(f (f x)))) (λz.z)) a)
+  Redex: ((λf.(λx.(f (f x)))) (λz.z))
+Step 1 [β]: ((λx.((λz.z) ((λz.z) x))) a)
+  Redex: ((λx.((λz.z) ((λz.z) x))) a)
+Step 2 [β]: ((λz.z) ((λz.z) a))
+  Redex: ((λz.z) ((λz.z) a))
+Step 3 [β]: ((λz.z) a)
+  Redex: ((λz.z) a)
+Step 4 [β]: a
+Result: a
+Beta steps: 4
+Status: normal form
+
+=== 4. Capture avoidance / alpha conversion ===
+Input: (λx.λy.x) y
+Step 0: ((λx.(λy.x)) y)
+  Redex: ((λx.(λy.x)) y)
+  α: (λy.x) → (λy_1.x)
+Step 1 [β]: (λy_1.y)
+Result: (λy_1.y)
+Beta steps: 1
+Status: normal form
+
+=== 5. Church boolean: TRUE selects a ===
+Input: (λp a b.p a b) (λt f.t) a b
+Step 0: ((((λp.(λa.(λb.((p a) b)))) (λt.(λf.t))) a) b)
+  Redex: ((λp.(λa.(λb.((p a) b)))) (λt.(λf.t)))
+Step 1 [β]: (((λa.(λb.(((λt.(λf.t)) a) b))) a) b)
+  Redex: ((λa.(λb.(((λt.(λf.t)) a) b))) a)
+Step 2 [β]: ((λb.(((λt.(λf.t)) a) b)) b)
+  Redex: ((λb.(((λt.(λf.t)) a) b)) b)
+Step 3 [β]: (((λt.(λf.t)) a) b)
+  Redex: ((λt.(λf.t)) a)
+Step 4 [β]: ((λf.a) b)
+  Redex: ((λf.a) b)
+Step 5 [β]: a
+Result: a
+Beta steps: 5
+Status: normal form
+
+=== 6. Church numeral addition: 2 + 3 = 5 ===
+Input: (λm n f x.m f (n f x)) (λf x.f (f x)) (λf x.f (f (f x)))
+Step 0: (((λm.(λn.(λf.(λx.((m f) ((n f) x)))))) (λf.(λx.(f (f x))))) (λf.(λx.(f (f (f x))))))
+  Redex: ((λm.(λn.(λf.(λx.((m f) ((n f) x)))))) (λf.(λx.(f (f x)))))
+Step 1 [β]: ((λn.(λf.(λx.(((λf.(λx.(f (f x)))) f) ((n f) x))))) (λf.(λx.(f (f (f x))))))
+  Redex: ((λn.(λf.(λx.(((λf.(λx.(f (f x)))) f) ((n f) x))))) (λf.(λx.(f (f (f x))))))
+Step 2 [β]: (λf.(λx.(((λf.(λx.(f (f x)))) f) (((λf.(λx.(f (f (f x))))) f) x))))
+  Redex: ((λf.(λx.(f (f x)))) f)
+Step 3 [β]: (λf.(λx.((λx.(f (f x))) (((λf.(λx.(f (f (f x))))) f) x))))
+  Redex: ((λx.(f (f x))) (((λf.(λx.(f (f (f x))))) f) x))
+Step 4 [β]: (λf.(λx.(f (f (((λf.(λx.(f (f (f x))))) f) x)))))
+  Redex: ((λf.(λx.(f (f (f x))))) f)
+Step 5 [β]: (λf.(λx.(f (f ((λx.(f (f (f x)))) x)))))
+  Redex: ((λx.(f (f (f x)))) x)
+Step 6 [β]: (λf.(λx.(f (f (f (f (f x)))))))
+Result: (λf.(λx.(f (f (f (f (f x)))))))
+Beta steps: 6
+Status: normal form
+
+=== 7. Church numeral multiplication: 2 * 3 = 6 ===
+Input: (λm n f.m (n f)) (λf x.f (f x)) (λf x.f (f (f x)))
+Step 0: (((λm.(λn.(λf.(m (n f))))) (λf.(λx.(f (f x))))) (λf.(λx.(f (f (f x))))))
+  Redex: ((λm.(λn.(λf.(m (n f))))) (λf.(λx.(f (f x)))))
+Step 1 [β]: ((λn.(λf.((λf.(λx.(f (f x)))) (n f)))) (λf.(λx.(f (f (f x))))))
+  Redex: ((λn.(λf.((λf.(λx.(f (f x)))) (n f)))) (λf.(λx.(f (f (f x))))))
+Step 2 [β]: (λf.((λf.(λx.(f (f x)))) ((λf.(λx.(f (f (f x))))) f)))
+  Redex: ((λf.(λx.(f (f x)))) ((λf.(λx.(f (f (f x))))) f))
+Step 3 [β]: (λf.(λx.(((λf.(λx.(f (f (f x))))) f) (((λf.(λx.(f (f (f x))))) f) x))))
+  Redex: ((λf.(λx.(f (f (f x))))) f)
+Step 4 [β]: (λf.(λx.((λx.(f (f (f x)))) (((λf.(λx.(f (f (f x))))) f) x))))
+  Redex: ((λx.(f (f (f x)))) (((λf.(λx.(f (f (f x))))) f) x))
+Step 5 [β]: (λf.(λx.(f (f (f (((λf.(λx.(f (f (f x))))) f) x))))))
+  Redex: ((λf.(λx.(f (f (f x))))) f)
+Step 6 [β]: (λf.(λx.(f (f (f ((λx.(f (f (f x)))) x))))))
+  Redex: ((λx.(f (f (f x)))) x)
+Step 7 [β]: (λf.(λx.(f (f (f (f (f (f x))))))))
+Result: (λf.(λx.(f (f (f (f (f (f x))))))))
+Beta steps: 7
+Status: normal form
+
+=== 8. Normal order ignores unused divergent argument ===
+Input: (λx.a) ((λz.z z) (λz.z z))
+Step 0: ((λx.a) ((λz.(z z)) (λz.(z z))))
+  Redex: ((λx.a) ((λz.(z z)) (λz.(z z))))
+Step 1 [β]: a
+Result: a
+Beta steps: 1
+Status: normal form
+
+=== 9. Reduce inside abstraction ===
+Input: λx.(λy.y) x
+Step 0: (λx.((λy.y) x))
+  Redex: ((λy.y) x)
+Step 1 [β]: (λx.x)
+Result: (λx.x)
+Beta steps: 1
+Status: normal form
